@@ -1865,3 +1865,62 @@ img {
   font-size: 0.8rem;
   font-weight: 400;
 }
+
+/* ---- Reproductor de audio (assets/js/audio.js): los colores del sitio en lugar del gris del navegador ---- */
+.audio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 100%;
+  padding: 0.3rem 0.9rem 0.3rem 0.3rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper-warm);
+  vertical-align: middle;
+}
+
+.audio__boton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--clay);
+  color: var(--paper);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.audio__boton:hover {
+  background: var(--clay-deep);
+}
+
+.audio__boton svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: currentColor;
+}
+
+.audio__barra {
+  flex: 1 1 8rem;
+  min-width: 5rem;
+  width: 10rem;
+  accent-color: var(--clay);
+  cursor: pointer;
+}
+
+.audio__tiempo {
+  flex: none;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-quiet);
+}
+
+.cuerpo audio {
+  max-width: 100%;
+}
