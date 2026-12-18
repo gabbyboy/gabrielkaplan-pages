@@ -37,8 +37,22 @@
       boton.innerHTML = audio.paused ? ICONO_PLAY : ICONO_PAUSA;
       boton.setAttribute("aria-label", audio.paused ? "Reproducir" : "Pausar");
     };
+    // Si el archivo no estaba (un audio que todavía no grabaste) el navegador no vuelve a intentar solo: se pide de
+    // nuevo, con la dirección cambiada para saltear lo que haya guardado, al apretar play o al volver a la ventana.
+    var original = audio.getAttribute("src");
+    var fallo = function () { caja.classList.add("audio--falta"); hora.textContent = "sin audio"; };
+    var reintentar = function () {
+      if (!audio.error || !original) return false;
+      audio.src = original.split("?")[0] + "?r=" + Date.now();
+      audio.load();
+      return true;
+    };
+    audio.addEventListener("error", fallo);
+    audio.addEventListener("loadedmetadata", function () { caja.classList.remove("audio--falta"); });
+    if (audio.error) fallo();
+    window.addEventListener("focus", reintentar);
     boton.addEventListener("click", function () {
-      if (audio.paused) audio.play(); else audio.pause();
+      if (reintentar() || audio.paused) audio.play().catch(marcar); else audio.pause();
     });
     audio.addEventListener("play", function () {
       document.querySelectorAll("audio").forEach(function (otro) { if (otro !== audio) otro.pause(); });

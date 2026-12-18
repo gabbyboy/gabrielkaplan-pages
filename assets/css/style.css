@@ -1037,6 +1037,16 @@ img {
   aspect-ratio: 1 / 1;
 }
 
+/* Portadas de los posts de idiomas: enteras, con la proporción de la imagen (no se recortan). */
+.entrada--completa .entrada__imagen,
+.entrada--tomo.entrada--completa .entrada__imagen {
+  aspect-ratio: auto;
+}
+
+.entrada--completa .entrada__imagen img {
+  height: auto;
+}
+
 /* En el celular la portada del listado va arriba del título (no al costado, que deja un hueco
    en blanco a la izquierda del texto), a todo el ancho y cuadrada. La del manga (vertical) se
    recorta con object-fit: cover, sin deformarla, y se queda con la parte de arriba. */
@@ -1923,4 +1933,8 @@ img {
 
 .cuerpo audio {
   max-width: 100%;
+}
+
+.audio--falta {
+  opacity: 0.6;
 }
