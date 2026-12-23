@@ -11,6 +11,7 @@
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0-FF, U+102-105, U+108-111, U+114-127, U+12C-138, U+13B-142, U+145-14B, U+14E-153, U+156-159, U+15C-167, U+16C-177, U+17B-2FF, U+370-10FFFF;
 }
 @font-face {
   font-family: "Fraunces";
@@ -18,6 +19,7 @@
   font-weight: 400 700;
   font-style: italic;
   font-display: swap;
+  unicode-range: U+0-FF, U+102-105, U+108-111, U+114-127, U+12C-138, U+13B-142, U+145-14B, U+14E-153, U+156-159, U+15C-167, U+16C-177, U+17B-2FF, U+370-10FFFF;
 }
 @font-face {
   font-family: "Newsreader";
@@ -25,6 +27,7 @@
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0-FF, U+101-105, U+107-111, U+113-127, U+129, U+12B-138, U+13A-142, U+144-14B, U+14D-153, U+155-159, U+15B-167, U+169, U+16B-177, U+17A-2FF, U+370-10FFFF;
 }
 @font-face {
   font-family: "Newsreader";
@@ -32,6 +35,59 @@
   font-weight: 300 700;
   font-style: italic;
   font-display: swap;
+  unicode-range: U+0-FF, U+101-105, U+107-111, U+113-127, U+129, U+12B-138, U+13A-142, U+144-14B, U+14D-153, U+155-159, U+15B-167, U+169, U+16B-177, U+17A-2FF, U+370-10FFFF;
+}
+/* Algunas letras con acento (la "ō" de "rōmaji", por ejemplo) no vienen en los archivos de las tipografías. El navegador
+   las armaba con la letra y el acento suelto, y la barrita caía sobre la letra siguiente. Por eso el "unicode-range" de
+   arriba las excluye (junto con los acentos sueltos) y acá se toman de otra tipografía: las minúsculas de los títulos,
+   de Newsreader, y las mayúsculas, de una serif del sistema. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/newsreader-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+101, U+107, U+113, U+129, U+12B, U+13A, U+144, U+14D, U+155, U+15B, U+169, U+16B, U+17A;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/newsreader-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+101, U+107, U+113, U+129, U+12B, U+13A, U+144, U+14D, U+155, U+15B, U+169, U+16B, U+17A;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: local("Georgia"), local("Times New Roman"), local("Noto Serif");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+100, U+106, U+112, U+128, U+12A, U+139, U+143, U+14C, U+154, U+15A, U+168, U+16A, U+178, U+179;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: local("Georgia"), local("Times New Roman"), local("Noto Serif");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+100, U+106, U+112, U+128, U+12A, U+139, U+143, U+14C, U+154, U+15A, U+168, U+16A, U+178, U+179;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: local("Georgia"), local("Times New Roman"), local("Noto Serif");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+100, U+106, U+112, U+128, U+12A, U+139, U+143, U+14C, U+154, U+15A, U+168, U+16A, U+178, U+179;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: local("Georgia"), local("Times New Roman"), local("Noto Serif");
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+100, U+106, U+112, U+128, U+12A, U+139, U+143, U+14C, U+154, U+15A, U+168, U+16A, U+178, U+179;
 }
 @font-face {
   font-family: "IBM Plex Mono";
